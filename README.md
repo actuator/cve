@@ -138,6 +138,9 @@ this password to be changed during setup in order to utilize the device. (Howeve
 
 ## Privilege Escalation
 
+- **CVE-2026-147819**
+  - **Description**: Zerogic SMS Forwarder for Android prior to 10.09.24 contains a missing authentication vulnerability in the PC Sync feature that allows adjacent-network attackers and co-located Android applications to read and send SMS messages without authorization. When PC Sync is enabled, the app runs an HTTP server bound to all interfaces, typically on TCP port 8888, whose /getData endpoint dispatches caller-supplied commands without any authentication, allowing attackers to enumerate SMS conversations, retrieve message bodies including one-time passcodes, and send arbitrary SMS messages through the victim's SIM using the app's SMS permissions.
+
 - **CVE-2026-94540**
   - **Description**: DesktopSMS 1.11.0 by MrPear contains an unauthorized access vulnerability that allows local attackers to transmit SMS, retrieve SMS-derived content, and persist an attacker-selected paired identity by interacting with the application's local service without any pairing confirmation or user interaction. Attackers can exploit the unauthenticated local service through same-device loopback to perform privileged SMS operations using the victim application's permissions.
 
@@ -220,6 +223,12 @@ this password to be changed during setup in order to utilize the device. (Howeve
 
 - **CVE-2025-108897**
   - **Description**: A security vulnerability has been detected in Smart Media4U Technology SHAREit App 6.27.38_ww on Android. The impacted element is the function syncInvoke of the component WebView JS Bridge. SHAREit WebView JavaScript Bridge Allows Attacker-Controlled Pages to Leak Tokens and Execute Intents in Application Context
+
+- **CVE-2025-68720**
+  - **Description**:
+In TCL RayNeo com.ffalconxr.mercury.launcher (a system-privileged Android application), an improper access control vulnerability exists in the
+MercuryInteractProvider component, deployed on TCL RayNeo smart glasses (Ray-Ban - class device) with software 2025.12.03.03 (Version Code: 2025120303). The exported content provider does not enforce permission, signature, or caller identity checks when handling inter-process communication (IPC) requests. This allows any installed application (with no permissions) to invoke internal methods executed under the system UID, resulting in unauthorized access to precise location data (including latitude, longitude, accuracy, and timestamp), disclosure of persistent device identifiers such as the MAC address, exposure of device state information, and execution of privileged system actions including system volume modification. This
+issue results in sensitive information disclosure and privilege boundary violations.
     
 - **CVE-2025-68719**
   - **Description**: KAYSUS KS-WR3600 routers with firmware 1.0.5.9.1 mishandle configuration management. Once any user is logged in and maintains an active session, an attacker can directly query the backup endpoint and download a full configuration archive. This archive contains sensitive files such as /etc/shadow, enabling credential recovery and potential full compromise of the device.
