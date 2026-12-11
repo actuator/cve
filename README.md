@@ -13,7 +13,7 @@
 
 
 ```
-TBA: | CVE-2025-68720 | CVE-2026-41474 | CVE-2026-58456 |  
+TBA: | CVE-2026-41474 | CVE-2026-58456 |  
 ```
 
 ## Remote Code Execution
